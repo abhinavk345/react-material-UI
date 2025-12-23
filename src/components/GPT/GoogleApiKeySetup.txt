@@ -1,0 +1,63 @@
+const GOOGLE_API_KEY = "YOUR_API_KEY";
+const GOOGLE_CX = "YOUR_CX_ID";
+=====================
+
+You’ll need Google Custom Search API credentials. There are two things to get:
+
+Google API Key
+
+CX ID (Search Engine ID)
+
+I’ll walk you through it step-by-step 
+=========================
+1️⃣ Get Google API Key
+Step 1: Go to Google Cloud Console
+
+👉 https://console.cloud.google.com/
+
+Step 2: Create a Project
+Click Select Project → New Project
+Give any name (e.g. askme-search)
+Click Create
+Step 3: Enable Custom Search API
+Go to APIs & Services → Library
+Search for Custom Search API
+Click Enable
+Step 4: Create API Key
+Go to APIs & Services → Credentials
+Click Create Credentials → API Key
+Copy the key 🔑
+✅ This is your:
+GOOGLE_API_KEY = "AIzaSyXXXXXXX"
+
+2️⃣ Get CX ID (Custom Search Engine ID)
+Step 1: Open Custom Search Engine
+
+👉 https://programmablesearchengine.google.com/
+Step 2: Create a Search Engine
+Click Add
+In Sites to search, put:
+www.google.com
+(or you can allow entire web later)
+Give a name → Create
+Step 3: Enable Search Entire Web
+Go to Edit Search Engine
+Under Basics
+Turn ON: Search the entire web
+save
+Step 4: Copy Search Engine ID
+You’ll see Search engine ID
+Copy it
+✅ This is your:
+GOOGLE_CX = "xxxxxxxxxxxx"
+3️⃣ Final Usage in React (Example)
+const GOOGLE_API_KEY = "AIzaSyXXXXXXX";
+const GOOGLE_CX = "xxxxxxxxxxxx";
+
+const fetchAnswer = async (query) => {
+  const res = await fetch(
+    `https://www.googleapis.com/customsearch/v1?q=${query}&key=${GOOGLE_API_KEY}&cx=${GOOGLE_CX}`
+  );
+  const data = await res.json();
+  console.log(data);
+};
